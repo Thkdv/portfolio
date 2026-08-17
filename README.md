@@ -17,8 +17,8 @@ Open http://localhost:3000.
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server with hot reload |
-| `npm run build` | Production build |
-| `npm start` | Serve the production build |
+| `npm run build` | Static export into `out/` |
+| `npx serve out` | Preview the built export |
 | `npm run lint` | ESLint |
 
 ## How it's organised
@@ -55,5 +55,13 @@ A few details worth knowing:
 
 ## Deploying
 
-The site builds to static output, so any host works. Vercel needs no
-configuration — import the repository and it detects the framework on its own.
+Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the
+static export and publishes it to GitHub Pages.
+
+Pages serves the site from `/portfolio` rather than the domain root, so CI sets
+`NEXT_PUBLIC_BASE_PATH=/portfolio` at build time to prefix every route and
+asset. Local builds leave it unset and stay at the root of `localhost:3000`.
+
+`public/.nojekyll` matters more than it looks: without it, Pages runs the output
+through Jekyll, which discards the `_next/` directory and takes every script and
+stylesheet with it.
