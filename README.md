@@ -1,61 +1,59 @@
 # Portfolio
 
-Personal portfolio and résumé site. Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
+My personal portfolio and résumé site — projects, experience, and how to reach me.
 
-## Running it
+Built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4.
+Fully static: no database, no client-side data fetching.
+
+## Running locally
 
 ```bash
+npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Open http://localhost:3000.
 
-Other commands:
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
 
-- `npm run build` — production build
-- `npm start` — serve the production build
-- `npm run lint` — ESLint
+## How it's organised
 
-## Editing your content
-
-Everything personal lives in one file: [`src/content/profile.ts`](src/content/profile.ts).
-
-Name, role, tagline, about paragraphs, email, and links are in the `profile`
-object at the top. Below that are four arrays — `projects`, `experience`,
-`skills`, and `education`. Add, remove, or reorder entries freely; the layout
-adapts to however many there are.
-
-A few notes:
-
-- Set `links.github`, `links.linkedin`, or `links.resume` to `null` to hide them.
-- Mark a project `featured: true` to give it a full-width card at the top of the
-  Selected work section.
-- Drop your résumé PDF at `public/resume.pdf` and the Résumé button will serve it.
-
-You shouldn't need to touch the components in `src/components/` unless you want
-to change the layout itself.
-
-## Structure
+All content lives in one file — [`src/content/profile.ts`](src/content/profile.ts).
+Name, role, tagline, links, projects, experience, skills, and education are
+typed exports there, and the components render whatever they find. Adding a
+project means adding an object to an array; nothing else changes.
 
 ```
 src/
   app/
-    layout.tsx      page metadata, fonts, no-flash theme script
-    page.tsx        assembles the sections in order
-    globals.css     color tokens for light and dark
+    layout.tsx      metadata, fonts, pre-paint theme resolution
+    page.tsx        section order
+    globals.css     colour tokens for light and dark
+    icon.svg        favicon
   components/       one component per section
   content/
-    profile.ts      ← all your content
+    profile.ts      all site content
 ```
 
-## Theming
+A few details worth knowing:
 
-Colors are CSS custom properties defined in `src/app/globals.css`. Change
-`--accent` to recolor the site. The theme follows the OS setting by default; the
-header toggle overrides it and remembers the choice in `localStorage`.
+- **Theming.** Colours are CSS custom properties, redefined under a `.dark`
+  class. An inline script in `layout.tsx` resolves the theme before first paint,
+  so there's no flash of the wrong palette on load. The choice persists in
+  `localStorage` and falls back to the OS setting.
+- **Links.** Setting `github`, `linkedin`, or `resume` to `null` in `profile.ts`
+  hides that link everywhere it appears.
+- **Featured projects.** `featured: true` promotes a project to a full-width
+  card at the top of the Selected work section.
+- **Accessibility.** Semantic landmarks, visible keyboard focus states, and
+  `prefers-reduced-motion` handling throughout.
 
 ## Deploying
 
-The site is fully static. Any host works — Vercel, Netlify, Cloudflare Pages,
-GitHub Pages. Vercel is the least setup: push the repo to GitHub, import it at
-vercel.com, and it builds with no configuration.
+The site builds to static output, so any host works. Vercel needs no
+configuration — import the repository and it detects the framework on its own.
