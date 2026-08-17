@@ -40,5 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Claude Code local settings
-.claude/settings.local.json
+# local tooling — machine-specific, regenerated automatically
+.claude/
+CLAUDE.md
+AGENTS.md
