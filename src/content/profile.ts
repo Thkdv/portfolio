@@ -19,7 +19,7 @@ export const profile = {
   // Set any of these to null to hide the link.
   links: {
     github: "https://github.com/Thkdv",
-    linkedin: "https://www.linkedin.com/in/kyle-donaire-5a23412ab/",
+    linkedin: "https://www.linkedin.com/in/kyle-donaire06/",
     // Drop a PDF at public/resume.pdf, or set to null to hide the button.
     resume: "https://drive.google.com/file/d/1sZKE9X4mrlF8ggexEWJoHFfqwYQ2kfF_/view?usp=sharing",
   },
