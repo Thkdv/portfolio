@@ -9,7 +9,7 @@ export const profile = {
   location: "Remote",
   // One or two sentences. This shows directly under your name.
   tagline:
-    "I build web applications/System Software end to end — from the data model to the last pixel.",
+    "I build web applications/System Software",
   // The longer version. A short paragraph or two for the About section.
   about: [
     "I'm a software engineer focused on building products that are fast, accessible, and pleasant to use. I care about clear abstractions, tests that catch real bugs, and interfaces that don't make people think.",
